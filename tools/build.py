@@ -407,7 +407,8 @@ def section_contact(c):
     <div class="card card-contrast contact__card contact__card--labeled has-visual fade-up" {AUG}>
       <p class="tag contact__tag" {AUG}>{T('contact_tag')}</p>
       <div class="contact__body">
-        <h2>{T('contact_title')}</h2><p style="color:var(--text-secondary-c)">{T('contact_sub')}</p>
+          <p class="tag" style="margin-bottom:20px;background:transparent;border-color:var(--border-c)" {AUG}>{T('contact_tag')}</p>
+        {rotator([c.raw('contact_title')] + load('rotator.json')[c.lang]['home'])}<p style="color:var(--text-secondary-c)">{T('contact_sub')}</p>
         <div class="btn-row"><a href="mailto:oleksii.sh08@gmail.com" class="btn btn-primary" {AUG}>{ic('mail-open')}<span>{T('contact_email_btn')}</span></a>
         <a href="{CALENDLY}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-c" {AUG}>{ic('calendar-check')}<span>{T('contact_book_time')}</span></a></div>
       </div>
@@ -443,7 +444,7 @@ def rotator(texts):
         words = ''.join(f'<span class="w" style="--i:{i}">{esc(w)}</span> ' for i, w in enumerate(t.split()))
         hid = '' if n == 0 else ' aria-hidden="true"'
         items += f'<span class="rotator__item{" is-active" if n == 0 else ""}"{hid}>{words}</span>'
-    return f'<h2 class="rotator" data-rotator data-interval="16000">{items}</h2>'
+    return f'<h2 class="rotator" data-rotator data-interval="4500">{items}</h2>'
 
 
 def about_page(lang):
