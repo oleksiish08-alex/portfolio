@@ -1,7 +1,7 @@
 {
  "en": {
   "title": "Designer with an engineer’s mind",
-  "role": "UI/UX Designer",
+  "role": "Senior Product Designer",
   "focus": [
    "FinTech",
    "AI Products",
@@ -16,7 +16,7 @@
    ],
    [
     "Experience",
-    "10+ years in design"
+    "7+ years in UI/UX · 10+ in design"
    ],
    [
     "Education",
@@ -44,9 +44,9 @@
   ],
   "exp_h": "Professional experience",
   "lbl": {
-   "goal": "Goal",
-   "impact": "My impact",
-   "result": "Result"
+   "goal": "Challenge",
+   "impact": "My role",
+   "result": "Outcome"
   },
   "xp": [
    {
@@ -189,7 +189,7 @@
  },
  "ua": {
   "title": "Дизайнер з інженерним мисленням",
-  "role": "UI/UX дизайнер",
+  "role": "Старший продуктовий дизайнер",
   "focus": [
    "Фінтех",
    "ШІ-продукти",
@@ -204,7 +204,7 @@
    ],
    [
     "Досвід",
-    "10+ років у дизайні"
+    "7+ років у UI/UX · 10+ у дизайні"
    ],
    [
     "Освіта",
@@ -232,8 +232,8 @@
   ],
   "exp_h": "Професійний досвід",
   "lbl": {
-   "goal": "Мета",
-   "impact": "Мій внесок",
+   "goal": "Завдання",
+   "impact": "Моя роль",
    "result": "Результат"
   },
   "xp": [

@@ -1,6 +1,7 @@
 # Oleksii Shirokov — portfolio
 
-Static site (GitHub Pages). English at `/`, Ukrainian at `/ua/`.
+Static site (Cloudflare Pages). English at `/`, Ukrainian at `/ua/`.
+Canonical/OG/sitemap base URL: `BASE` in `tools/build.py` (default `https://oleksii-shirokov-design.pages.dev/`; override with `PORTFOLIO_BASE=https://… python3 tools/build.py`).
 
 ## Structure
 - `index.html`, `ua/index.html` — home pages (generated)
@@ -10,12 +11,13 @@ Static site (GitHub Pages). English at `/`, Ukrainian at `/ua/`.
 - `sitemap.xml`, `robots.txt` — generated with hreflang alternates
 
 ## Editing
-1. Change copy in `tools/content/` (`en.base.json` / `ua.base.json` for existing text, `new_*.json` for new text).
+1. Change copy in `tools/content/`: `en.base.json` / `ua.base.json` + `new_en.json` / `new_ua.json` (site strings, EN/UA must have the same keys), `home.json` (project cards, achievements, principles, skills — EN and UA), `rotator.json` (contact headlines), `about.json` (About page).
 2. Run `python3 tools/build.py` — never edit the generated HTML by hand.
 
-## Adding a case study
-Copy `tools/content/food-delivery.json`, translate it, add its slug to `CASE_STUDIES` in `tools/build.py`,
-put screens in `projects/<slug>/`, and run the build. Placeholder blocks ("To add") mark missing material.
+## Project cards
+Each card in `home.json` → `projects.<slug>` has: category, platform, context, title, challenge, role, outcome (+ `value`), `kind` (`reported` | `prototype` | `concept`) and link label. Display order and URLs: `PROJECTS` in `tools/build.py`.
+Only add a metric (`value`) with `kind: reported` if it is documented; prototypes and concepts must not carry production metrics.
+Mobile images: every project image needs `<name>.webp`, `<name>.png` and `<name>-mob.webp` (960×720).
 
 ## Theme & language
 Language is the URL. Theme is `localStorage` (`theme`, `darkTheme`). They never touch each other.
@@ -31,5 +33,5 @@ All effects are dependency-free and gated by the active theme; touch devices and
 - Project card images use `aspect-ratio: 4 / 3` with `object-fit: cover`.
 
 ## Navigation
-Header / burger: Projects · Achievements · Design approach · Skills · Services · Contacts. Footer: Home · Projects · Achievements · Design approach · Services · About · Skills · Contacts.
-Header logo "OS" → home page; footer logo "OS" → About page. The About CTA headline rotates through `cta_rotate` in `tools/content/about.json` every 16 s.
+Header / burger: Work · About · Expertise (scroll-spy covers Design Principles + Skills) · Contact. Footer: Home · Work · Achievements · Design principles · Skills · Availability · About · Contact.
+Header logo "OS" → home page; footer logo "OS" → About page. The About CTA headline rotates through the `about` list in `tools/content/rotator.json` every 16 s.

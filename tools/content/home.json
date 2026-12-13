@@ -1,0 +1,482 @@
+{
+ "en": {
+  "labels": {
+   "challenge": "Challenge",
+   "role": "My role",
+   "outcome": "Outcome",
+   "reported": "Reported result",
+   "prototype": "Prototype",
+   "concept": "Concept project"
+  },
+  "projects": {
+   "ai-mobile": {
+    "cat": "AI · Product Design",
+    "platform": "Mobile app",
+    "ctx": "Glorium Technologies · contract AI product sprint, Jun–Aug 2025",
+    "title": "AI-driven mobile UX platform",
+    "challenge": "Lower the barrier to using AI features, shorten task completion time and speed up the handoff of assets to development.",
+    "role": "UI/UX designer. Designed the logic and UI of the AI features, standardised internal asset libraries, and built adaptive component sets and interactive mockups for stakeholder alignment.",
+    "value": "−24%",
+    "outcome": "time on task across the core app features.",
+    "kind": "reported",
+    "cta": "View interactive prototype",
+    "alt": "AI-driven mobile UX platform"
+   },
+   "logistics-crm": {
+    "cat": "Enterprise CRM",
+    "platform": "Web app",
+    "ctx": "Independent project",
+    "title": "Logistics tracking CRM",
+    "challenge": "Make a data-dense logistics system work for both admins and end users: role-based flows, filterable tables and analytical dashboards.",
+    "role": "UI/UX designer. Designed role-based flows (Admin/User), a data-dense design system, interactive tables with filters and bulk actions, and analytical dashboards.",
+    "value": "~34%",
+    "outcome": "faster package processing, attributed to optimised admin table workflows.",
+    "kind": "reported",
+    "cta": "Open interactive demo",
+    "alt": "Logistics tracking CRM screens"
+   },
+   "food-delivery": {
+    "cat": "Food-tech",
+    "platform": "iOS app",
+    "ctx": "NDA food-tech platform · Apr 2021 – Apr 2022",
+    "title": "Food delivery checkout flow",
+    "challenge": "Reduce customer drop-off at checkout and raise the rate of successful registration of new users.",
+    "role": "UI/UX designer. Redesigned cart and payment navigation, built multi-scenario interactive prototypes for the new onboarding, and applied visual-psychology principles to build trust.",
+    "value": "~16%",
+    "outcome": "less drop-off at the checkout stage.",
+    "kind": "reported",
+    "cta": "View on Behance",
+    "alt": "Food delivery app screens"
+   },
+   "wine-ecommerce": {
+    "cat": "E-commerce · CRO",
+    "platform": "Web",
+    "ctx": "Independent project",
+    "title": "Wine e-commerce platform",
+    "challenge": "Design an end-to-end wine store from scratch, with interactive taste profiling, catalog discovery and a conversion-focused checkout.",
+    "role": "UI/UX and web designer. Full cycle: wireframes, user testing, UI animation, CRO, component library and responsive layouts.",
+    "value": "~14%",
+    "outcome": "lower cart abandonment.",
+    "kind": "reported",
+    "cta": "View on Behance",
+    "alt": "Wine e-commerce screens"
+   },
+   "wellness": {
+    "cat": "Health & wellness · AI app creation",
+    "platform": "Mobile app",
+    "ctx": "Interactive prototype",
+    "title": "Wellness check",
+    "challenge": "Design a health-tracking app with clear user flows and a strong visual hierarchy.",
+    "role": "Designed the user flows, the visual hierarchy and the interactive prototype.",
+    "value": "",
+    "outcome": "Interactive prototype. Not a shipped product; no production metrics.",
+    "kind": "prototype",
+    "cta": "View interactive prototype",
+    "alt": "Wellness mobile app screens"
+   },
+   "witcher-mythology": {
+    "cat": "Concept design · Game UI / Culture",
+    "platform": "Concept",
+    "ctx": "Personal project",
+    "title": "Ukrainian mythology in the Witcher games",
+    "challenge": "Research and visually adapt Ukrainian folklore and demonology within the universe of The Witcher games.",
+    "role": "Author of a personal concept project, built as a Material Design 3 design-system project.",
+    "value": "",
+    "outcome": "Conceptual work. Not a commercial product; no measured results.",
+    "kind": "concept",
+    "cta": "View on Behance",
+    "alt": "Witcher mythology design-system screens"
+   }
+  },
+  "metrics": [
+   {
+    "slug": "ai-mobile",
+    "value": "24",
+    "pre": "−",
+    "suf": "%",
+    "what": "Time on task",
+    "proj": "AI-driven mobile UX platform",
+    "ctx": "Across the core features of an AI product sprint at Glorium Technologies, 2025."
+   },
+   {
+    "slug": "logistics-crm",
+    "value": "34",
+    "pre": "+",
+    "suf": "%",
+    "what": "Package processing speed",
+    "proj": "Logistics tracking CRM",
+    "ctx": "Attributed to optimised admin table workflows: filters and bulk actions."
+   },
+   {
+    "slug": "food-delivery",
+    "value": "16",
+    "pre": "−",
+    "suf": "%",
+    "what": "Checkout drop-off (approx.)",
+    "proj": "Food delivery checkout flow",
+    "ctx": "At the checkout stage, after a redesign of cart and payment navigation."
+   }
+  ],
+  "experience_card": {
+   "value": "7",
+   "suf": "+",
+   "unit": "yrs",
+   "what": "In UI/UX design",
+   "ctx": "10+ years in the design industry overall: FinTech banking, AI product sprints and independent practice."
+  },
+  "principles": [
+   [
+    "user-check",
+    "User-Centered Decisions",
+    "Flows and layouts start from how people actually use a product. In the food delivery redesign, cart and onboarding were reworked around the point where users dropped off."
+   ],
+   [
+    "layers",
+    "Systems Thinking",
+    "Components, tokens and states are designed as one system, so a product can grow without redesigns — as in the adaptive component sets for the AI mobile product and the data-dense logistics CRM."
+   ],
+   [
+    "badge-check",
+    "Accessibility by Default",
+    "WCAG 2.2 AA is a starting constraint, not a late audit: colour contrast, focus states and flows are checked while designing."
+   ],
+   [
+    "trending-up",
+    "Business-Oriented Design",
+    "Design choices are tied to measurable goals such as checkout drop-off, task time, processing speed and cart abandonment."
+   ],
+   [
+    "code-xml",
+    "Developer-Friendly Handoff",
+    "Specifications and design tokens match what engineers build. My Systems Engineering education helps me weigh platform constraints early."
+   ]
+  ],
+  "skills": [
+   [
+    "compass",
+    "Product Design",
+    [
+     "Product Strategy",
+     "UX/UI Design",
+     "Information Architecture",
+     "User Flows",
+     "Wireframing",
+     "Prototyping",
+     "Responsive Design"
+    ]
+   ],
+   [
+    "layers",
+    "Design Systems",
+    [
+     "Figma",
+     "Auto Layout",
+     "Components",
+     "Variables",
+     "Design Tokens",
+     "UI Libraries",
+     "Design System Documentation",
+     "iOS Human Interface Guidelines",
+     "Material Design"
+    ]
+   ],
+   [
+    "sparkles",
+    "AI & Creative Technology",
+    [
+     "Claude",
+     "Lovable",
+     "Claude Code",
+     "Figma Make",
+     "Prompt Engineering",
+     "AI-Assisted Prototyping",
+     "AI-Assisted Visual Design"
+    ]
+   ],
+   [
+    "search",
+    "Research & Analytics",
+    [
+     "User Research",
+     "Usability Testing",
+     "Competitive Analysis",
+     "Conversion Rate Optimization",
+     "Hotjar",
+     "Microsoft Clarity",
+     "GA4",
+     "Maze"
+    ]
+   ],
+   [
+    "palette",
+    "Visual Design",
+    [
+     "Adobe Photoshop",
+     "Adobe Illustrator",
+     "Visual Communication",
+     "Typography",
+     "Motion & Microinteractions",
+     "After Effects",
+     "Adobe Premiere Pro",
+     "Adobe Media Encoder"
+    ]
+   ],
+   [
+    "badge-check",
+    "Accessibility & Handoff",
+    [
+     "WCAG 2.2 compliance",
+     "Inclusive Design",
+     "Colour-contrast audits",
+     "Developer Handoff"
+    ]
+   ]
+  ],
+  "edu": "Specialist in Systems Engineering, Dnipro University of Technology. Computer engineering, systems architecture and visualization. Specialized UI/UX design courses.",
+  "certs": [
+   "UI/UX Design",
+   "Web Accessibility (WCAG)",
+   "Graphic Design"
+  ]
+ },
+ "ua": {
+  "labels": {
+   "challenge": "Завдання",
+   "role": "Моя роль",
+   "outcome": "Результат",
+   "reported": "Заявлений результат",
+   "prototype": "Прототип",
+   "concept": "Концептуальний проєкт"
+  },
+  "projects": {
+   "ai-mobile": {
+    "cat": "ШІ · Продуктовий дизайн",
+    "platform": "Мобільний застосунок",
+    "ctx": "Glorium Technologies · контрактний ШІ-спринт, червень–серпень 2025",
+    "title": "ШІ-платформа для мобільного UX",
+    "challenge": "Знизити поріг взаємодії з ШІ-функціями, скоротити час виконання завдань і пришвидшити передачу асетів у розробку.",
+    "role": "UI/UX дизайнер. Спроєктував логіку та інтерфейс ШІ-функцій, стандартизував внутрішні бібліотеки асетів, створив адаптивні набори компонентів та інтерактивні макети для узгодження зі стейкхолдерами.",
+    "value": "−24%",
+    "outcome": "часу на виконання завдань у ключових функціях застосунку.",
+    "kind": "reported",
+    "cta": "Переглянути інтерактивний прототип",
+    "alt": "ШІ-платформа для мобільного UX"
+   },
+   "logistics-crm": {
+    "cat": "Корпоративна CRM",
+    "platform": "Веб-застосунок",
+    "ctx": "Незалежний проєкт",
+    "title": "CRM для трекінгу логістики",
+    "challenge": "Зробити насичену даними логістичну систему зручною і для адміністраторів, і для кінцевих користувачів: рольові флоу, таблиці з фільтрами та аналітичні дашборди.",
+    "role": "UI/UX дизайнер. Спроєктував рольові флоу (адмін/користувач), дизайн-систему для даних високої щільності, інтерактивні таблиці з фільтрами та масовими діями, аналітичні дашборди.",
+    "value": "~34%",
+    "outcome": "швидша обробка посилок — завдяки оптимізованим сценаріям роботи адміністратора з таблицями.",
+    "kind": "reported",
+    "cta": "Відкрити інтерактивну демо-версію",
+    "alt": "Екрани CRM для трекінгу логістики"
+   },
+   "food-delivery": {
+    "cat": "Фудтех",
+    "platform": "iOS-застосунок",
+    "ctx": "Фудтех-платформа під NDA · квітень 2021 – квітень 2022",
+    "title": "Оформлення замовлення в застосунку доставки їжі",
+    "challenge": "Зменшити відтік клієнтів на етапі оформлення замовлення та підвищити відсоток успішних реєстрацій нових користувачів.",
+    "role": "UI/UX дизайнер. Переробив навігацію кошика й оплати, створив багатосценарні інтерактивні прототипи нового онбордингу та застосував принципи візуальної психології для зміцнення довіри.",
+    "value": "~16%",
+    "outcome": "менше відтоку на етапі оформлення замовлення.",
+    "kind": "reported",
+    "cta": "Переглянути на Behance",
+    "alt": "Екрани застосунку доставки їжі"
+   },
+   "wine-ecommerce": {
+    "cat": "E-commerce · CRO",
+    "platform": "Веб",
+    "ctx": "Незалежний проєкт",
+    "title": "E-commerce платформа для вина",
+    "challenge": "Спроєктувати інтернет-магазин вина з нуля: інтерактивне профілювання смаку, навігація каталогом і чекаут, орієнтований на конверсію.",
+    "role": "UI/UX і веб-дизайнер. Повний цикл: вайрфрейми, тестування з користувачами, UI-анімація, CRO, бібліотека компонентів та адаптивні макети.",
+    "value": "~14%",
+    "outcome": "менше покинутих кошиків.",
+    "kind": "reported",
+    "cta": "Переглянути на Behance",
+    "alt": "Екрани платформи для продажу вина"
+   },
+   "wellness": {
+    "cat": "Здоров’я та wellness · створення застосунку за допомогою ШІ",
+    "platform": "Мобільний застосунок",
+    "ctx": "Інтерактивний прототип",
+    "title": "Перевірка здоров’я",
+    "challenge": "Спроєктувати застосунок для відстеження здоров’я з чіткими користувацькими флоу та сильною візуальною ієрархією.",
+    "role": "Спроєктував користувацькі флоу, візуальну ієрархію та інтерактивний прототип.",
+    "value": "",
+    "outcome": "Інтерактивний прототип. Не запущений продукт; продакшн-метрик немає.",
+    "kind": "prototype",
+    "cta": "Переглянути інтерактивний прототип",
+    "alt": "Екрани мобільного застосунку Wellness"
+   },
+   "witcher-mythology": {
+    "cat": "Концепт-дизайн · Ігровий інтерфейс / культура",
+    "platform": "Концепт",
+    "ctx": "Особистий проєкт",
+    "title": "Українська міфологія в іграх серії «Відьмак»",
+    "challenge": "Дослідити й візуально адаптувати український фольклор і демонологію у всесвіті ігор серії «Відьмак».",
+    "role": "Автор особистого концептуального проєкту, створеного як проєкт дизайн-системи на основі Material Design 3.",
+    "value": "",
+    "outcome": "Концептуальна робота. Не комерційний продукт; виміряних результатів немає.",
+    "kind": "concept",
+    "cta": "Переглянути на Behance",
+    "alt": "Українська міфологія у «Відьмакові», екрани дизайн-системи"
+   }
+  },
+  "metrics": [
+   {
+    "slug": "ai-mobile",
+    "value": "24",
+    "pre": "−",
+    "suf": "%",
+    "what": "Час на виконання завдань",
+    "proj": "ШІ-платформа для мобільного UX",
+    "ctx": "У ключових функціях ШІ-спринту в Glorium Technologies, 2025."
+   },
+   {
+    "slug": "logistics-crm",
+    "value": "34",
+    "pre": "+",
+    "suf": "%",
+    "what": "Швидкість обробки посилок",
+    "proj": "CRM для трекінгу логістики",
+    "ctx": "Завдяки оптимізованим сценаріям роботи адміністратора з таблицями: фільтри та масові дії."
+   },
+   {
+    "slug": "food-delivery",
+    "value": "16",
+    "pre": "−",
+    "suf": "%",
+    "what": "Відтік на етапі оформлення замовлення (прибл.)",
+    "proj": "Оформлення замовлення в застосунку доставки їжі",
+    "ctx": "На етапі чекауту — після редизайну навігації кошика й оплати."
+   }
+  ],
+  "experience_card": {
+   "value": "7",
+   "suf": "+",
+   "unit": "років",
+   "what": "У UI/UX дизайні",
+   "ctx": "10+ років у дизайн-індустрії загалом: банківський фінтех, ШІ-спринти та незалежна практика."
+  },
+  "principles": [
+   [
+    "user-check",
+    "Рішення навколо користувача",
+    "Флоу та макети починаються з того, як люди реально користуються продуктом. У редизайні застосунку доставки їжі кошик і онбординг переробили навколо моменту, де користувачі йшли."
+   ],
+   [
+    "layers",
+    "Системне мислення",
+    "Компоненти, токени та стани проєктуються як єдина система, тож продукт росте без перероблення — як в адаптивних наборах компонентів для ШІ-застосунку й насиченої даними логістичної CRM."
+   ],
+   [
+    "badge-check",
+    "Доступність за замовчуванням",
+    "WCAG 2.2 AA — це стартова вимога, а не аудит наприкінці: колір, контраст, стани фокуса та флоу перевіряються під час проєктування."
+   ],
+   [
+    "trending-up",
+    "Дизайн для бізнес-цілей",
+    "Дизайн-рішення прив’язані до вимірюваних цілей: відтік на чекауті, час на завдання, швидкість обробки, покинуті кошики."
+   ],
+   [
+    "code-xml",
+    "Зручна передача розробникам",
+    "Специфікації та дизайн-токени відповідають тому, що будують інженери. Освіта в системній інженерії допомагає рано враховувати обмеження платформи."
+   ]
+  ],
+  "skills": [
+   [
+    "compass",
+    "Продуктовий дизайн",
+    [
+     "Продуктова стратегія",
+     "UX/UI-дизайн",
+     "Інформаційна архітектура",
+     "Юзер-флоу",
+     "Вайрфрейми",
+     "Прототипування",
+     "Адаптивний дизайн"
+    ]
+   ],
+   [
+    "layers",
+    "Дизайн-системи",
+    [
+     "Figma",
+     "Auto Layout",
+     "Компоненти",
+     "Змінні (Variables)",
+     "Дизайн-токени",
+     "UI-бібліотеки",
+     "Документація дизайн-систем",
+     "iOS Human Interface Guidelines",
+     "Material Design"
+    ]
+   ],
+   [
+    "sparkles",
+    "ШІ та креативні технології",
+    [
+     "Claude",
+     "Lovable",
+     "Claude Code",
+     "Figma Make",
+     "Промпт-інжиніринг",
+     "Прототипування з ШІ",
+     "Візуальний дизайн із ШІ"
+    ]
+   ],
+   [
+    "search",
+    "Дослідження та аналітика",
+    [
+     "Дослідження користувачів",
+     "Юзабіліті-тестування",
+     "Конкурентний аналіз",
+     "Оптимізація конверсії",
+     "Hotjar",
+     "Microsoft Clarity",
+     "GA4",
+     "Maze"
+    ]
+   ],
+   [
+    "palette",
+    "Візуальний дизайн",
+    [
+     "Adobe Photoshop",
+     "Adobe Illustrator",
+     "Візуальна комунікація",
+     "Типографіка",
+     "Моушн і мікроанімації",
+     "After Effects",
+     "Adobe Premiere Pro",
+     "Adobe Media Encoder"
+    ]
+   ],
+   [
+    "badge-check",
+    "Доступність і передача розробникам",
+    [
+     "Відповідність WCAG 2.2",
+     "Інклюзивний дизайн",
+     "Аудит кольорового контрасту",
+     "Передача макетів розробникам"
+    ]
+   ]
+  ],
+  "edu": "Спеціаліст із системної інженерії, Дніпровський політехнічний університет. Комп’ютерна інженерія, системна архітектура та візуалізація. Спеціалізовані курси з UI/UX дизайну.",
+  "certs": [
+   "Дизайн UI/UX",
+   "Веб-доступність (WCAG)",
+   "Графічний дизайн"
+  ]
+ }
+}

@@ -12,8 +12,10 @@ from os.path import relpath, join, dirname, abspath
 
 ROOT = dirname(dirname(abspath(__file__)))
 CONTENT = join(ROOT, 'tools', 'content')
-BASE = 'https://oleksiish08-alex.github.io/portfolio/'
-CALENDLY = 'https://calendly.com/oleksii-sh08/45min?back=1&amp;month=2026-10'
+BASE = os.environ.get('PORTFOLIO_BASE', 'https://oleksii-shirokov-design.pages.dev/')
+if not BASE.endswith('/'):
+    BASE += '/'
+CALENDLY = 'https://calendly.com/oleksii-sh08/45min?back=1'
 CV = 'https://drive.google.com/file/d/1DHAe34A5fS1lUD6Vkf6v7oPMSkAi_8Ew/view?usp=sharing'
 SOCIAL = [('LinkedIn', 'https://www.linkedin.com/in/oleksii-shirokov-designer', 'linkedin'),
           ('Behance', 'https://behance.net/shirokov_alex', 'image'),
@@ -132,9 +134,10 @@ def nav_href(c, i, h):
 
 
 def nav_items(c):
+    """(href id, scroll-spy section ids, i18n label key). Order = visual order."""
     h = c.home
-    return [('projects', 'nav_projects'), ('achievements', 'nav_achievements'), ('approach', 'nav_approach'),
-            ('skills', 'nav_skills'), ('services', 'nav_services'), ('contact', 'nav_contact')], h
+    return [('projects', 'projects', 'nav_work'), ('about', None, 'nav_about_page'),
+            ('approach', 'approach skills', 'nav_expertise'), ('contact', 'contact', 'nav_contact')], h
 
 
 def header(c, alt_paths):
@@ -143,9 +146,8 @@ def header(c, alt_paths):
     dn = json.dumps({'cyber': c.raw('theme_cyber'), 'golden': c.raw('theme_golden')}, ensure_ascii=False)
     on_about = c.path.endswith('about/')
     cur = lambda i: ' aria-current="page"' if (i == 'about' and on_about) else ''
-    dn_attr = lambda i: '' if i == 'about' else f' data-nav="{i}"'
-    desk = ''.join(f'<a href="{nav_href(c, i, h)}"{dn_attr(i)}{cur(i)}>{c.t(k)}</a>' for i, k in items)
-    mob = ''.join(f'<a href="{nav_href(c, i, h)}"{cur(i)}>{c.t(k)}</a>' for i, k in items)
+    desk = ''.join(f'<a href="{nav_href(c, i, h)}"{(f' data-nav="{spy}"' if spy else '')}{cur(i)}>{c.t(k)}</a>' for i, spy, k in items)
+    mob = ''.join(f'<a href="{nav_href(c, i, h)}"{cur(i)}>{c.t(k)}</a>' for i, spy, k in items)
     langs = ''.join(
         f'<a href="{other_page[l]}" data-base="{other_page[l]}" class="lang-btn" hreflang="{LANGS[l]["hreflang"]}" lang="{LANGS[l]["html"]}" '
         f'aria-pressed="{"true" if l == c.lang else "false"}"{" aria-current=\"page\"" if l == c.lang else ""}>{LANGS[l]["label"]}</a>'
@@ -176,8 +178,8 @@ def header(c, alt_paths):
 
 def footer(c):
     items, h = nav_items(c)
-    links = [('hero', 'nav_home'), ('projects', 'nav_projects'), ('achievements', 'nav_achievements'),
-             ('approach', 'nav_approach'), ('services', 'nav_services'), ('about', 'nav_about'), ('skills', 'nav_skills'), ('contact', 'nav_contact')]
+    links = [('hero', 'nav_home'), ('projects', 'nav_work'), ('achievements', 'nav_achievements'),
+             ('approach', 'nav_approach'), ('skills', 'nav_skills'), ('services', 'nav_services'), ('about', 'nav_about'), ('contact', 'nav_contact')]
     nav = ''.join(f'<a href="{nav_href(c, i, h)}">{c.t(k)}</a>' for i, k in links)
     soc = ''.join(f'<a href="{u}" target="_blank" rel="noopener noreferrer">{n}</a>' for n, u, _ in SOCIAL)
     return f'''<footer class="site-footer">
@@ -199,177 +201,171 @@ def footer(c):
 
 
 # ------------------------------------------------------------------ HOME SECTIONS
-PROJECTS = [  # n, image, url (None → internal case), metric keys, eager
-    (1, 'ai-platform', 'https://www.figma.com/proto/Dnijerd9Y2sLNSndi3Zm1E?node-id=4104-253', ['project_1_metric'], True),
-    (2, 'wellness', 'https://www.figma.com/proto/aeME9cIeidupiwlBQXGZsl?node-id=58-1645', ['project_2_metric'], True),
-    (3, 'food-delivery', BEHANCE_FOOD, ['project_3_metric'], False),
-    (4, 'logistics-crm', 'https://ship-smile-pro.lovable.app', ['project_4_metric_1', 'project_4_metric_2'], False),
-    (5, 'wine-ecommerce', 'https://www.behance.net/gallery/157872965/E-Commerce-wine-sales', ['project_5_metric_1', 'project_5_metric_2'], False),
-    (6, 'witcher-mythology', 'https://www.behance.net/gallery/186914447/Ukrainian-mythology-in-the-Witcher-games', ['project_6_metric_1', 'project_6_metric_2'], False),
+PROJECTS = [  # slug, image, url, variant, eager  (order = display order)
+    ('ai-mobile', 'ai-platform', 'https://www.figma.com/proto/Dnijerd9Y2sLNSndi3Zm1E?node-id=4104-253', 'feature', True),
+    ('logistics-crm', 'logistics-crm', 'https://ship-smile-pro.lovable.app', 'major', False),
+    ('food-delivery', 'food-delivery', BEHANCE_FOOD, 'major', False),
+    ('wine-ecommerce', 'wine-ecommerce', 'https://www.behance.net/gallery/157872965/E-Commerce-wine-sales', 'compact', False),
+    ('wellness', 'wellness', 'https://www.figma.com/proto/aeME9cIeidupiwlBQXGZsl?node-id=58-1645', 'compact', False),
+    ('witcher-mythology', 'witcher-mythology', 'https://www.behance.net/gallery/186914447/Ukrainian-mythology-in-the-Witcher-games', 'concept', False),
 ]
+HOME = load('home.json')
 
 
 def picture(c, name, alt, eager=False):
     d = c.up
     return (f'<picture><source media="(max-width: 767px)" srcset="{d}{name}-mob.webp" type="image/webp">'
-            f'<source media="(max-width: 767px)" srcset="{d}{name}-mob.png">'
             f'<source srcset="{d}{name}.webp" type="image/webp">'
-            f'<img src="{d}{name}.png" alt="{alt}" width="1280" height="720" '
+            f'<img src="{d}{name}.png" alt="{esc(alt)}" width="1920" height="1440" '
             f'{"fetchpriority=\"high\"" if eager else "loading=\"lazy\" decoding=\"async\""}></picture>')
 
 
-def project_card(c, n, img, url, metrics, eager):
-    tags = ''.join(f'<li class="tag" {AUG}>{esc(x)}</li>' for x in c.raw(f'project_{n}_tag').split(' · '))
-    mets = ''.join(f'<span>{c.t(m)}</span>' for m in metrics)
-    return f'''<li class="fade-up"><article id="project-{n}" class="card_s pcard" {AUG}>
-  <div class="img" {AUG.replace(' border', '')}>{picture(c, img, c.t(f"project_{n}_alt"), eager)}</div>
+def project_card(c, slug, img, url, variant, eager):
+    H = HOME[c.lang]
+    p, L = H['projects'][slug], H['labels']
+    tags = ''.join(f'<li class="tag" {AUG}>{esc(x)}</li>' for x in p['cat'].split(' · ') + [p['platform']])
+    val = f'<strong class="pcard__val">{esc(p["value"])}</strong> ' if p['value'] else ''
+    return f"""<li class="fade-up pitem pitem--{variant}"><article id="project-{slug}" class="card_s pcard pcard--{variant}" {AUG}>
+  <div class="img" {AUG.replace(' border', '')}>{picture(c, img, p['alt'], eager)}</div>
   <div class="pcard__body">
-    <ul class="pcard__tags" aria-label="Tags">{tags}</ul>
-    <h3 class="pcard__title"><a class="pcard__link" href="{url}" target="_blank" rel="noopener noreferrer">{c.t(f"project_{n}_title")}<span class="sr-only"> {c.t("project_external")}</span></a></h3>
-    <p class="pcard__desc">{c.t(f"project_{n}_desc")}</p>
-    <div class="pcard__foot"><div class="pcard__metrics">{mets}</div><span class="pcard__arrow">{ARROW}</span></div>
-  </div></article></li>'''
+    <ul class="pcard__tags" aria-label="{c.t('aria_tags')}">{tags}</ul>
+    <p class="pcard__ctx">{esc(p['ctx'])}</p>
+    <h3 class="pcard__title"><a class="pcard__link" href="{url}" target="_blank" rel="noopener noreferrer">{esc(p['title'])}<span class="sr-only"> {c.t('project_external')}</span></a></h3>
+    <dl class="pcard__facts">
+      <div><dt>{esc(L['challenge'])}</dt><dd>{esc(p['challenge'])}</dd></div>
+      <div><dt>{esc(L['role'])}</dt><dd>{esc(p['role'])}</dd></div>
+      <div class="pcard__outcome pcard__outcome--{p['kind']}"><dt>{esc(L['outcome'])}</dt><dd>{val}{esc(p['outcome'])} <span class="pcard__kind">{esc(L[p['kind']])}</span></dd></div>
+    </dl>
+    <div class="pcard__foot"><span class="pcard__cta">{esc(p['cta'])}</span><span class="pcard__arrow">{ARROW}</span></div>
+  </div></article></li>"""
 
 
 def section_hero(c):
-    return f'''<section id="hero" class="hero">
+    chips = ''.join(f'<li class="chip">{c.t(f"hero_chip_{i}")}</li>' for i in range(1, 6))
+    return f"""<section id="hero" class="hero">
   <div class="wrap-wide">
     <div class="hero__grid">
       <div class="rise">
-        <p class="tag" {AUG}>{c.t('hero_tag')}</p>
+        <p class="tag" {AUG}>{c.t('f_name_s_name')} · {c.t('hero_title')}</p>
         <h1 class="hero__title" style="margin-top:16px">{c.t('hero_headline')}</h1>
         <p class="hero__sub muted">{c.t('hero_sub')}</p>
-        <ul class="chips" aria-label="Focus"><li class="chip">{c.t('hero_chip_1')}</li><li class="chip">{c.t('hero_chip_2')}</li><li class="chip">{c.t('hero_chip_3')}</li></ul>
-        <p class="hero__value muted">{c.t('hero_value')}</p>
+        <p class="hero__exp">{c.t('hero_exp')}</p>
+        <ul class="chips" aria-label="{c.t('aria_focus')}">{chips}</ul>
         <div class="hero__actions">
           <a href="#projects" class="btn btn-primary" {AUG}>{ic('chevrons-down')}<span>{c.t('btn_explore')}</span></a>
-          <a href="{CALENDLY}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" {AUG}>{ic('calendar-check')}<span>{c.t('contact_book_time')}</span></a>
-          <a href="{CV}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" {AUG}>{ic('download')}<span>{c.t('btn_download_cv')}</span></a>
+          <a href="{CV}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" {AUG}>{ic('download')}<span>{c.t('btn_download_cv')}</span><span class="sr-only"> {c.t('project_external')}</span></a>
+          <a href="#contact" class="btn btn-outline" {AUG}>{ic('message-square-text')}<span>{c.t('btn_lets_talk')}</span></a>
         </div>
       </div>
       <div class="hero__aside rise">
         <div class="photo-card"><div class="photo-frame" {AUG}>
-          <picture><source srcset="{c.up}profile.webp" type="image/webp"><img src="{c.up}profile.png" alt="{c.t('f_name_s_name')}, Senior UI/UX &amp; Product Designer" class="photo-img" width="256" height="256" fetchpriority="high"></picture>
+          <picture><source srcset="{c.up}profile.webp" type="image/webp"><img src="{c.up}profile.png" alt="{c.t('photo_alt')}" class="photo-img" width="700" height="665" fetchpriority="high"></picture>
           <span class="photo-scan" aria-hidden="true"></span><span class="hud-corner tr" aria-hidden="true"></span><span class="hud-corner bl" aria-hidden="true"></span>
         </div></div>
         <div class="photo-badge-row"><span class="status-dot"></span><span class="text-sm" style="font-weight:500;color:var(--text-primary)">{c.t('photo_badge')}</span></div>
+        <p class="hero__loc-aside">{c.t('location_line')}</p>
       </div>
     </div>
   </div>
 </section>
-'''
-
-
-def highlights(c):
-    return f'''<div class="card card-contrast hero__highlights fade-up" {AUG}>
-      <p class="font-display" style="grid-column:1/-1;font-size:.85rem;font-weight:600;letter-spacing:.06em;color:var(--text-accent-c)">{c.t('highlights_label')}</p>
-      <div class="hl" data-icon-host>{ic('landmark', 18, 'hl-icon')}<span>{c.t('highlight_1')}</span></div>
-      <div class="hl" data-icon-host>{ic('sparkles', 18, 'hl-icon')}<span>{c.t('highlight_2')}</span></div>
-      <div class="hl" data-icon-host>{ic('badge-check', 18, 'hl-icon')}<span>{c.t('highlight_3')}</span></div>
-      <p class="hero__loc">{c.t('location_line')}</p>
-    </div>'''
+"""
 
 
 def section_projects(c):
     cards = ''.join(project_card(c, *p) for p in PROJECTS)
-    return f'''<section id="projects" class="projects">
+    return f"""<section id="projects" class="projects">
   <div class="wrap-wide">
     <div class="sec-head fade-up"><p class="tag" {AUG}>{c.t('projects_tag')}</p><h2 class="h2">{c.t('projects_title')}</h2><p class="lead">{c.t('projects_sub')}</p></div>
     <ul class="pgrid">{cards}</ul>
-    {highlights(c)}
   </div>
 </section>
-'''
+"""
 
 
 def section_metrics(c):
-    data = [('24', '-', '%', 'impact_1', '#project-1', None), ('16', '-', '%', 'impact_2', '#project-3', None),
-            ('34', '+', '%', 'impact_3', '#project-4', None), ('7', '', '+', 'impact_4', about_href(c), 'impact_4_unit')]
+    H = HOME[c.lang]
     cards = ''
-    for i, (n, pre, suf, key, link, unit) in enumerate(data, 1):
-        final = f'{pre}{n}{suf}'
-        u = f'<small>{c.t(unit)}</small>' if unit else ''
-        cards += f'''<li class="mcard fade-up"><span class="mcard__idx">0{i}</span>
-  <p class="mcard__num" role="text" aria-label="{final} {c.t(unit) if unit else ''}"><span aria-hidden="true" data-count="{n}" data-prefix="{pre}" data-suffix="{suf}">{final}</span>{u}</p>
-  <span class="mcard__bar" aria-hidden="true"></span><p class="mcard__desc">{c.t(key)}</p>
-  <a class="mcard__link" href="{link}">{c.t('metrics_about') if unit else c.t('metrics_see')} →</a></li>'''
-    return f'''<section id="achievements" class="metrics">
+    for i, m in enumerate(H['metrics'], 1):
+        final = f"{m['pre']}{m['value']}{m['suf']}"
+        cards += f"""<li class="mcard fade-up"><span class="mcard__idx">0{i}</span>
+  <p class="mcard__num" role="text" aria-label="{esc(final)} {esc(m['what'])}"><span aria-hidden="true" data-count="{m['value']}" data-prefix="{m['pre']}" data-suffix="{m['suf']}">{final}</span></p>
+  <span class="mcard__bar" aria-hidden="true"></span>
+  <h3 class="mcard__what">{esc(m['what'])}</h3>
+  <p class="mcard__proj">{esc(m['proj'])}</p>
+  <p class="mcard__desc">{esc(m['ctx'])}</p>
+  <a class="mcard__link" href="#project-{m['slug']}">{c.t('metrics_see')} →</a></li>"""
+    e = H['experience_card']
+    cards += f"""<li class="mcard fade-up"><span class="mcard__idx">04</span>
+  <p class="mcard__num" role="text" aria-label="{e['value']}{e['suf']} {esc(e['unit'])} {esc(e['what'])}"><span aria-hidden="true" data-count="{e['value']}" data-prefix="" data-suffix="{e['suf']}">{e['value']}{e['suf']}</span><small>{esc(e['unit'])}</small></p>
+  <span class="mcard__bar" aria-hidden="true"></span>
+  <h3 class="mcard__what">{esc(e['what'])}</h3>
+  <p class="mcard__desc">{esc(e['ctx'])}</p>
+  <a class="mcard__link" href="{about_href(c)}">{c.t('metrics_about')} →</a></li>"""
+    return f"""<section id="achievements" class="metrics">
   <span id="impact" class="anchor"></span>
   <div class="wrap-wide" style="position:relative">
     <div class="sec-head fade-up"><p class="tag" {AUG}>{c.t('metrics_tag')}</p><h2 class="h2">{c.t('metrics_title')}</h2><p class="lead" style="color:var(--text-secondary-c)">{c.t('metrics_sub')}</p></div>
     <ul class="mgrid">{cards}</ul>
   </div>
 </section>
-'''
+"""
 
 
 STEP_ICONS = ['search', 'compass', 'layers', 'layout-grid', 'code-xml']
 
 
 def section_approach(c):
+    H = HOME[c.lang]
     tabs = panels = ''
     for i in range(1, 6):
         tabs += (f'<button type="button" role="tab" class="step" id="step-tab-{i}" aria-controls="step-panel-{i}" data-tab-id="step-{i}">'
                  f'<span class="step__node">{ic(STEP_ICONS[i-1], 20)}</span><span class="step__label">{c.t(f"approach_step_{i}")}</span></button>')
         panels += (f'<div role="tabpanel" class="step__panel card" id="step-panel-{i}" aria-labelledby="step-tab-{i}" tabindex="0" {AUG} hidden>'
-                   f'<h3 class="h3">{i}. {c.t(f"approach_step_{i}")}</h3><p>{c.t(f"approach_step_{i}_desc")}</p>'
+                   f'<h4 class="h3">{i}. {c.t(f"approach_step_{i}")}</h4><p>{c.t(f"approach_step_{i}_desc")}</p>'
                    f'<div class="step__nav"><button type="button" class="btn btn-outline step__btn" data-tab-go="prev" aria-label="{c.t("approach_prev")}" title="{c.t("approach_prev")}" {AUG}><span aria-hidden="true">&lt;</span></button>'
                    f'<button type="button" class="btn btn-outline step__btn" data-tab-go="next" aria-label="{c.t("approach_next")}" title="{c.t("approach_next")}" {AUG}><span aria-hidden="true">&gt;</span></button></div></div>')
-    pr = [('code-xml', 1), ('layout-grid', 2), ('user-check', 3)]
-    pcells = ''.join(f'<div class="pcell card fade-up" data-icon-host {AUG}><span class="pcell__icon">{ic(n, 20)}</span><div><h3 class="h3" style="font-size:1rem">{c.t(f"systems_{k}_title")}</h3><p class="muted" style="font-size:.9rem;margin-top:4px">{c.t(f"systems_{k}_desc")}</p></div></div>' for n, k in pr)
-    helps = [('globe', 1), ('trending-up', 2), ('search', 3), ('lightbulb', 4)]
-    hcards = ''.join(f'<div class="card fade-up" data-icon-host {AUG}><span class="icon-chip" style="margin-bottom:16px">{ic(n, 20)}</span><h3 class="h3" style="font-size:1rem">{c.t(f"help_{k}_title")}</h3><p class="muted" style="font-size:.9rem;margin-top:8px">{c.t(f"help_{k}_desc")}</p></div>' for n, k in helps)
-    return f'''<section id="approach">
+    pcells = ''.join(f'<li class="pcell card fade-up" data-icon-host {AUG}><span class="pcell__icon">{ic(icon, 20)}</span><div><h3 class="h3" style="font-size:1rem">{esc(t)}</h3><p class="muted" style="font-size:.9rem;margin-top:4px">{esc(d)}</p></div></li>' for icon, t, d in H['principles'])
+    return f"""<section id="approach">
   <span id="systems" class="anchor"></span>
   <div class="wrap-wide">
     <div class="sec-head fade-up"><p class="tag" {AUG}>{c.t('systems_tag')}</p><h2 class="h2">{c.t('systems_title')}</h2><p class="lead">{c.t('systems_desc')}</p></div>
-    <div class="fade-up">
+    <ul class="principles principles--5" style="margin-top:0">{pcells}</ul>
+    <div class="fade-up" style="margin-top:clamp(40px,6vw,72px)">
       <h3 class="h3" style="margin-bottom:8px">{c.t('approach_title')}</h3><p class="muted">{c.t('approach_sub')}</p>
       <div class="steps" data-tabs data-progress>
         <div class="steps__scroll"><div class="steps__list" role="tablist" aria-label="{c.t('approach_steps_label')}">{tabs}</div></div>
         {panels}
-        <p class="wcag-band">{ic('badge-check', 20, 'icon-accent')}<span>{c.t('approach_wcag')}</span></p>
       </div>
     </div>
-    <p class="principles__title">{c.t('approach_principles')}</p>
-    <div class="principles" style="margin-top:16px">{pcells}</div>
-    <span id="help" class="anchor"></span>
-    <h3 class="h3" style="margin-top:56px">{c.t('help_title')}</h3>
-    <div class="help-grid">{hcards}</div>
   </div>
 </section>
-'''
+"""
 
 
 def section_skills(c):
-    def pills(items):
-        return '<ul class="pills">' + ''.join(f'<li class="pill">{i}</li>' for i in items) + '</ul>'
+    H = HOME[c.lang]
     T = c.t
-    cats = [
-        ('compass', T('skills_cat_1'), pills([T(f'skills_cat_1_{i}') for i in range(1, 6)])),
-        ('layers', T('skills_cat_2'), pills([T('skills_cat_2_1'), T('skills_cat_2_2'), 'iOS Human Interface Guidelines', 'Material Design'])),
-        ('user-check', T('skills_cat_3'), pills([T(f'skills_cat_3_{i}') for i in range(1, 5)])),
-        ('clapperboard', T('skills_cat_4'), pills(['After Effects', 'Adobe Premiere Pro', 'Media Encoder', 'Photoshop'])),
-        ('graduation-cap', T('skills_cat_5'), f'<p class="muted" style="margin-top:16px;font-size:.9rem">{T("skills_cat_5_desc")}</p><p class="muted" style="margin-top:8px;font-size:.9rem">{T("skills_cat_5_extra")}</p>'),
-        ('badge-check', T('skills_cat_6'), pills([T(f'skills_cat_6_{i}') for i in range(1, 4)])),
-    ]
-    cards = ''.join(f'<li class="fade-up"><div class="card scard" data-icon-host {AUG} style="height:100%"><h3 class="scard__head">{ic(n, 20, "icon-accent")}<span>{t}</span></h3>{b}</div></li>' for n, t, b in cats)
-    return f'''<section id="skills">
+    pills = lambda items: '<ul class="pills">' + ''.join(f'<li class="pill">{esc(i)}</li>' for i in items) + '</ul>'
+    card = lambda icon, title, body: f'<li class="fade-up"><div class="card scard" data-icon-host {AUG} style="height:100%"><h3 class="scard__head">{ic(icon, 20, "icon-accent")}<span>{esc(title)}</span></h3>{body}</div></li>'
+    cats = ''.join(card(i, t, pills(items)) for i, t, items in H['skills'])
+    extra = (card('graduation-cap', T('skills_edu_h'), f'<p class="muted" style="margin-top:16px;font-size:.9rem">{esc(H["edu"])}</p>')
+             + card('badge-check', T('skills_cert_h'), pills(H['certs'])))
+    return f"""<section id="skills">
   <div class="wrap-wide">
-    <div class="sec-head fade-up"><p class="tag" {AUG}>{T('skills_tag')}</p><h2 class="h2">{T('skills_title')}</h2></div>
-    <ul class="sgrid">{cards}</ul>
+    <div class="sec-head fade-up"><p class="tag" {AUG}>{T('skills_tag')}</p><h2 class="h2">{T('skills_title')}</h2><p class="lead">{T('skills_note')}</p></div>
+    <ul class="sgrid">{cats}</ul>
+    <ul class="sgrid sgrid--2" style="margin-top:var(--sp-4)">{extra}</ul>
     <div class="langs fade-up"><h3 class="h3">{T('lang_skills_m')}</h3>
       <div><strong>{T('lang_ukrainian')}</strong>{T('lang_ukrainian_level')}</div>
       <div><strong>{T('lang_english')}</strong>{T('lang_english_level')}</div></div>
   </div>
 </section>
-'''
+"""
 
 
 def section_about(c):
     T = c.t
-    dates = ['Jun 2025 – Aug 2025', 'Apr 2021 – Apr 2022', 'May 2014 – Present', 'Jan 2013 – Apr 2014']
-    items = ''.join(f'<li class="timeline-item"><p class="timeline__date">{d}</p><h3>{T(f"exp_{i}_role")}</h3><p class="muted">{T(f"exp_{i}_desc")}</p></li>' for i, d in enumerate(dates, 1))
+    items = ''.join(f'<li class="timeline-item"><p class="timeline__date">{T(f"exp_{i}_date")}</p><h3>{T(f"exp_{i}_role")}</h3><p class="muted">{T(f"exp_{i}_desc")}</p></li>' for i in range(1, 5))
     return f'''<section id="about">
   <span id="experience" class="anchor"></span>
   <div class="wrap-wide about__grid">
@@ -391,14 +387,16 @@ def contact_visual():
 def section_contact(c):
     T = c.t
     svc = [(1, 'users', 'service_1_title', 'service_1_desc'), (3, 'clipboard-check', 'service_3_title', 'service_3_desc'), (2, 'layout-dashboard', 'service_2_title', 'service_2_desc')]
-    acc = ''.join(f'''<div class="accordion card fade-up" {AUG}><h3 style="margin:0"><button type="button" class="accordion-trigger" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left" aria-expanded="false" aria-controls="acc-body-{n}" id="acc-trigger-{n}">
-<span class="acc-title">{ic(i, 20, "icon-accent")}<span>{T(t)}</span></span><span class="accordion-icon" style="color:var(--text-accent)"><span class="bar bar-h"></span><span class="bar bar-v"></span></span></button></h3>
+    acc = ''.join(f"""<div class="accordion card fade-up" {AUG}><h4 style="margin:0"><button type="button" class="accordion-trigger" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left" aria-expanded="false" aria-controls="acc-body-{n}" id="acc-trigger-{n}">
+<span class="acc-title">{ic(i, 20, "icon-accent")}<span>{T(t)}</span></span><span class="accordion-icon" style="color:var(--text-accent)"><span class="bar bar-h"></span><span class="bar bar-v"></span></span></button></h4>
 <div class="accordion-body" id="acc-body-{n}" role="region" aria-labelledby="acc-trigger-{n}"><p class="muted">{T(d)}</p></div>
-<div class="accordion-foot"><a href="{CALENDLY}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" {AUG}>{ic("calendar-check")}<span>{T("btn_book_now")}</span></a></div></div>''' for n, i, t, d in svc)
-    soc = ''.join(f'<a href="{u}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" {AUG}>{ic(i)}<span>{n}</span></a>' for n, u, i in SOCIAL)
-    return f'''<section id="services" style="padding-bottom:0">
+<div class="accordion-foot"><a href="{CALENDLY}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" {AUG}>{ic("calendar-check")}<span>{T("btn_book_now")}</span><span class="sr-only"> {T("project_external")}</span></a></div></div>""" for n, i, t, d in svc)
+    soc = ''.join(f'<a href="{u}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" {AUG}>{ic(i)}<span>{n}</span><span class="sr-only"> {T("project_external")}</span></a>' for n, u, i in SOCIAL)
+    return f"""<section id="services" style="padding-bottom:0">
+  <span id="help" class="anchor"></span>
   <div class="wrap-wide">
-    <div class="sec-head fade-up"><p class="tag" {AUG}>{T('services_tag')}</p><h2 class="h2">{T('services_title')}</h2></div>
+    <div class="sec-head fade-up"><p class="tag" {AUG}>{T('services_tag')}</p><h2 class="h2">{T('services_title')}</h2><p class="lead">{T('services_sub')}</p></div>
+    <h3 class="h3 fade-up" style="margin-bottom:var(--sp-4)">{T('services_other')}</h3>
     <div class="services">{acc}</div>
   </div>
 </section>
@@ -410,14 +408,15 @@ def section_contact(c):
           <p class="tag" style="margin-bottom:20px;background:transparent;border-color:var(--border-c)" {AUG}>{T('contact_tag')}</p>
         {rotator([c.raw('contact_title')] + load('rotator.json')[c.lang]['home'])}<p style="color:var(--text-secondary-c)">{T('contact_sub')}</p>
         <div class="btn-row"><a href="mailto:oleksii.sh08@gmail.com" class="btn btn-primary" {AUG}>{ic('mail-open')}<span>{T('contact_email_btn')}</span></a>
-        <a href="{CALENDLY}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-c" {AUG}>{ic('calendar-check')}<span>{T('contact_book_time')}</span></a></div>
+        <a href="{CALENDLY}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-c" {AUG}>{ic('calendar-check')}<span>{T('contact_book_time')}</span><span class="sr-only"> {T("project_external")}</span></a>
+        <a href="{CV}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-c" {AUG}>{ic('download')}<span>{T('btn_download_cv')}</span><span class="sr-only"> {T("project_external")}</span></a></div>
       </div>
       {contact_visual()}
     </div>
     <div class="social-row social-links fade-up">{soc}</div>
   </div>
 </section>
-'''
+"""
 
 
 # ------------------------------------------------------------------ PAGES
@@ -426,7 +425,7 @@ def home_page(lang):
     alt = {l: LANGS[l]['prefix'] for l in LANGS}
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Person', 'name': c.raw('f_name_s_name'), 'url': BASE + c.path, 'image': BASE + 'profile.png',
-         'jobTitle': 'Senior UI/UX & Product Designer', 'inLanguage': LANGS[lang]['html'],
+         'jobTitle': 'Senior Product Designer', 'inLanguage': LANGS[lang]['html'],
          'sameAs': [u for _, u, _ in SOCIAL]},
         {'@type': 'WebSite', 'name': c.raw('f_name_s_name'), 'url': BASE + c.path, 'inLanguage': LANGS[lang]['html']}]}
     out = head(c, c.raw('meta_title'), c.raw('meta_desc_home'), OG_HOME, ld, alt)
@@ -455,7 +454,7 @@ def about_page(lang):
     A = load('about.json')[lang]
     ld = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'inLanguage': LANGS[lang]['html'], 'url': BASE + c.path,
           'mainEntity': {'@type': 'Person', 'name': c.raw('f_name_s_name'), 'image': BASE + 'profile.png',
-                         'jobTitle': 'UI/UX Designer', 'knowsLanguage': ['uk', 'en'],
+                         'jobTitle': 'Senior Product Designer', 'knowsLanguage': ['uk', 'en'],
                          'homeLocation': {'@type': 'Place', 'name': 'Lviv, Ukraine'},
                          'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Dnipro University of Technology'},
                          'email': 'oleksii.sh08@gmail.com', 'sameAs': [u for _, u, _ in SOCIAL]}}
@@ -469,10 +468,10 @@ def about_page(lang):
     out += f"""<section class="about-hero"><div class="wrap-wide">
   <div class="about-hero__grid">
     <div class="photo-card rise"><div class="photo-frame" {AUG}>
-      <picture><source srcset="{c.up}profile.webp" type="image/webp"><img src="{c.up}profile.png" alt="{T('f_name_s_name')}" class="photo-img" width="256" height="256" fetchpriority="high"></picture>
+      <picture><source srcset="{c.up}profile.webp" type="image/webp"><img src="{c.up}profile.png" alt="{T('photo_alt')}" class="photo-img" width="700" height="665" fetchpriority="high"></picture>
       <span class="photo-scan" aria-hidden="true"></span><span class="hud-corner tr" aria-hidden="true"></span><span class="hud-corner bl" aria-hidden="true"></span></div></div>
     <div class="rise"><p class="tag" {AUG}>{T('about_tag')} · {esc(A['role'])}</p><h1 class="about-title">{esc(A['title'])}</h1>
-      <ul class="chips" aria-label="Focus">{focus}</ul>
+      <ul class="chips" aria-label="{T('aria_focus')}">{focus}</ul>
       <p class="lead" style="margin-top:20px">{esc(A['summary'])}</p>
       <div class="hero__actions"><a href="mailto:oleksii.sh08@gmail.com" class="btn btn-primary" {AUG}>{ic('mail-open')}<span>{T('contact_email_btn')}</span></a>
       <a href="{CV}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" {AUG}>{ic('download')}<span>{T('btn_download_cv')}</span></a></div></div>
@@ -510,7 +509,7 @@ def about_page(lang):
 <section style="padding-top:0"><div class="wrap-wide"><div class="card card-contrast contact__card contact__card--labeled has-visual fade-up" {AUG}>
   <p class="tag contact__tag" {AUG}>{T('contact_tag')}</p>
   <div class="contact__body">
-  {rotator(A['cta_rotate'])}<p style="color:var(--text-secondary-c)">{T('contact_sub')}</p>
+  {rotator(load('rotator.json')[lang]['about'])}<p style="color:var(--text-secondary-c)">{T('contact_sub')}</p>
   <div class="btn-row"><a href="mailto:oleksii.sh08@gmail.com" class="btn btn-primary" {AUG}>{ic('mail-open')}<span>{T('contact_email_btn')}</span></a>
   <a href="{CALENDLY}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-c" {AUG}>{ic('calendar-check')}<span>{T('contact_book_time')}</span></a></div>
   <p style="margin:24px auto 8px;text-align:center;max-width:none;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary-c)">{esc(A['links_h'])}</p><div class="btn-row social-links" style="margin-top:0">{links}</div></div>

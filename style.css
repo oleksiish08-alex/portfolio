@@ -38,8 +38,9 @@
   --text-secondary-c: #A3BFB2;
   --text-accent-c: #4ADE80;
 
-  --brand: #16A34A;
-  --brand-hover: #15803D;
+  /* AA: white text on #15803D = 5.0:1 (was #16A34A = 3.3:1) */
+  --brand: #15803D;
+  --brand-hover: #166534;
   --brand-text: #FFFFFF;
 
   --border: #E2ECE6;
@@ -1409,3 +1410,88 @@ html.js .rotator__item.is-active:not(.is-in) .w { opacity: 0; }
 .fx-gold-dot.is-away { opacity: 0; }
 [data-theme="classic"] .fx-gold-dot, [data-theme="cyber"] .fx-gold-dot { display: none; }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .fx-gold-dot { display: none !important; } }
+
+
+/* ==========================================================================
+   v3 REFINEMENTS — hero, project hierarchy, achievements, principles, skills.
+   Only design tokens (var(--…)) are used, so every rule follows Light / Cyber / Golden.
+========================================================================== */
+
+/* Display font: per-glyph fallback to Inter so Ukrainian letters never drop to a system font */
+:root { --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+[data-theme="cyber"] { --font-display: 'JetBrains Mono', 'Inter', ui-monospace, monospace; }
+h1, h2, h3, h4 { text-wrap: balance; }
+html[lang="uk"] :is(p, dd, li, h1, h2, h3, h4) { overflow-wrap: break-word; }
+html[lang="uk"] .hero__title { letter-spacing: -.025em; }
+
+/* Hero */
+.hero__exp { margin-top: var(--sp-4); font: 600 var(--fs-sm) var(--font-body); letter-spacing: .01em; color: var(--text-primary); }
+.hero__loc-aside { margin: 0; font-size: var(--fs-xs); color: var(--text-secondary); text-align: center; }
+.hero__aside { max-width: 280px; text-align: center; }
+.photo-badge-row { text-align: left; }
+.hero__sub { max-width: 58ch; }
+
+/* Projects: featured → prominent pair → supporting pair → concept */
+.pitem { display: flex; min-width: 0; }
+.pitem > .pcard { width: 100%; }
+@media (min-width: 960px) {
+  .pgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pitem--feature, .pitem--concept { grid-column: span 6; }
+  .pitem--major, .pitem--compact { grid-column: span 3; }
+  .pcard--feature, .pcard--concept { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; }
+  .pcard--feature .img, .pcard--concept .img { margin: 10px; aspect-ratio: auto; min-height: 100%; }
+  .pcard--feature .img picture, .pcard--feature .img img,
+  .pcard--concept .img picture, .pcard--concept .img img { height: 100%; aspect-ratio: auto; }
+  .pcard--concept { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .pcard--concept .img { order: 2; }
+  .pcard--feature .pcard__title { font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); }
+}
+@media (min-width: 680px) and (max-width: 959px) {
+  .pitem--feature, .pitem--concept { grid-column: 1 / -1; }
+}
+.pcard__ctx { margin: 0; font: 500 var(--fs-xs) var(--font-body); letter-spacing: .02em; color: var(--text-secondary); }
+.pcard__facts { display: grid; gap: var(--sp-3); margin: 0; }
+.pcard__facts > div { display: grid; gap: 2px; }
+.pcard__facts dt { font: 700 var(--fs-xs) var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--text-accent); }
+.pcard__facts dd { margin: 0; font-size: var(--fs-sm); line-height: 1.55; color: var(--text-secondary); max-width: 62ch; }
+.pcard__outcome dd { color: var(--text-primary); }
+.pcard__val { font: 800 1.35rem var(--font-display); letter-spacing: -.02em; color: var(--text-accent); margin-right: .15em; }
+.pcard__kind { display: inline-block; margin-left: .35em; padding: 2px 9px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--bg-canvas); color: var(--text-secondary); font: 600 .72rem var(--font-body); letter-spacing: .02em; white-space: nowrap; vertical-align: .1em; }
+.pcard__outcome--prototype .pcard__kind, .pcard__outcome--concept .pcard__kind { border-style: dashed; }
+.pcard__cta { font: 600 var(--fs-sm) var(--font-body); color: var(--text-accent); }
+.pcard__foot { justify-content: space-between; align-items: center; }
+.pcard--compact .pcard__title { font-size: 1.15rem; }
+.pcard--compact .pcard__facts dd { font-size: .86rem; }
+.pcard--compact .img { aspect-ratio: 16 / 10; }
+.pcard--compact .img picture, .pcard--compact .img img { aspect-ratio: 16 / 10; }
+.pcard--concept { border-style: dashed; }
+[data-theme="cyber"] .pcard--concept { border-style: solid; }
+
+/* Achievements */
+.mcard__what { margin: 0; font: 700 1.05rem var(--font-display); color: var(--text-primary-c); }
+.mcard__proj { margin: -4px 0 0; font: 600 var(--fs-xs) var(--font-body); letter-spacing: .02em; color: var(--text-accent-c); }
+.mcard__desc { max-width: 32ch; color: var(--text-secondary-c); }
+.mcard__num { font-size: clamp(2.8rem, 1.8rem + 3.6vw, 4.8rem); }
+.mcard__link { padding: 6px 0; min-height: 32px; }
+
+/* Design principles: 3 + 2 */
+.principles--5 { list-style: none; padding: 0; margin: 0; }
+@media (min-width: 760px) { .principles--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .principles--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .principles--5 > .pcell { grid-column: span 2; }
+  .principles--5 > .pcell:nth-child(n+4) { grid-column: span 3; }
+}
+
+/* Skills */
+.sgrid { list-style: none; padding: 0; margin: 0; }
+@media (min-width: 640px) { .sgrid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pills { list-style: none; padding: 0; }
+.services .accordion-trigger { min-height: 64px; }
+
+/* Focus visibility for the full-card project links stays in the card outline (see .pcard:has(...)) */
+@media (max-width: 639px) { .hero__aside { max-width: none; } .hero__exp { font-size: .84rem; } }
+
+/* Services: show the booking button only once an item is opened (avoids three identical CTAs) */
+.accordion:not(.open) .accordion-foot { display: none; }
+.accordion:not(.open) .accordion-trigger { padding-bottom: var(--sp-5); }

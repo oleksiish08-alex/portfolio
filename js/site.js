@@ -114,7 +114,7 @@
   /* ---------- Active section in nav ---------- */
   var navLinks = $$('[data-nav]');
   if (navLinks.length && 'IntersectionObserver' in window) {
-    var map = {}; navLinks.forEach(function (a) { var id = a.getAttribute('data-nav'); (map[id] = map[id] || []).push(a); });
+    var map = {}; navLinks.forEach(function (a) { a.getAttribute('data-nav').split(/\s+/).forEach(function (id) { if (id) { (map[id] = map[id] || []).push(a); } }); });
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
