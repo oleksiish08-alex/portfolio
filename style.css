@@ -1478,7 +1478,7 @@ html[lang="uk"] .hero__title { letter-spacing: -.025em; }
 .mcard__what { margin: 0; font: 700 1.05rem var(--font-display); color: var(--text-primary-c); }
 .mcard__proj { margin: -4px 0 0; font: 600 var(--fs-xs) var(--font-body); letter-spacing: .02em; color: var(--text-accent-c); }
 .mcard__desc { max-width: 32ch; color: var(--text-secondary-c); }
-.mcard__num { font-size: clamp(2.8rem, 1.8rem + 3.6vw, 4.8rem); }
+.mcard__num { font-size: clamp(1.85rem, 1.3rem + 2vw, 3rem); }
 .mcard__link { padding: 6px 0; min-height: 32px; }
 
 /* Design principles: 3 + 2 */
