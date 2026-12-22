@@ -255,4 +255,28 @@
     h.addEventListener('focusin', function (e) { try { if (e.target.matches(':focus-visible')) { run(h, 'startAnimation'); } } catch (x) {} });
     h.addEventListener('focusout', function () { run(h, 'stopAnimation'); });
   });
+
+  // --- ДОДАЄМО КОПІЮВАННЯ EMAIL СЮДИ ---
+  $$('[data-copy-email]').forEach(function (btn) {
+    btn.addEventListener('click', async function (e) {
+      e.preventDefault();
+      var email = btn.getAttribute('data-copy-email');
+      var textSpan = $('.btn-text', btn);
+      var icon = $('animate-icons', btn);
+      var originalText = textSpan.textContent;
+
+      try {
+        await navigator.clipboard.writeText(email);
+        textSpan.textContent = 'Скопійовано!';
+        if (icon) { icon.setAttribute('name', 'check'); }
+
+        setTimeout(function () {
+          textSpan.textContent = originalText;
+          if (icon) { icon.setAttribute('name', 'copy'); }
+        }, 2000);
+      } catch (err) {
+        console.error('Помилка копіювання:', err);
+      }
+    });
+  });
 })();
