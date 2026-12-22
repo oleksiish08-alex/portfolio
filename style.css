@@ -1502,3 +1502,10 @@ html[lang="uk"] .hero__title { letter-spacing: -.025em; }
 /* Services: show the booking button only once an item is opened (avoids three identical CTAs) */
 .accordion:not(.open) .accordion-foot { display: none; }
 .accordion:not(.open) .accordion-trigger { padding-bottom: var(--sp-5); }
+
+.my-info-el {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-4, 16px);
+}
