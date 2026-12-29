@@ -256,27 +256,33 @@
     h.addEventListener('focusout', function () { run(h, 'stopAnimation'); });
   });
 
-  // --- ДОДАЄМО КОПІЮВАННЯ EMAIL СЮДИ ---
+  // --- Це КОПІЮВАННЯ EMAIL ---
   $$('[data-copy-email]').forEach(function (btn) {
-    btn.addEventListener('click', async function (e) {
-      e.preventDefault();
-      var email = btn.getAttribute('data-copy-email');
-      var textSpan = $('.btn-text', btn);
-      var icon = $('animate-icons', btn);
-      var originalText = textSpan.textContent;
+  btn.addEventListener('click', async function (e) {
+    e.preventDefault();
+    var email = btn.getAttribute('data-copy-email');
+    var textSpan = $('.btn-text', btn);
+    var icon = $('animate-icons', btn);
+    var originalText = btn.dataset.originalText || textSpan.textContent;
+    btn.dataset.originalText = originalText;
 
-      try {
-        await navigator.clipboard.writeText(email);
-        textSpan.textContent = 'Скопійовано!';
-        if (icon) { icon.setAttribute('name', 'check'); }
+    var lang = (document.documentElement.lang || '').toLowerCase();
+    var isEn = lang.startsWith('en');
+    var copiedText = btn.getAttribute('data-copied-text') || (isEn ? 'Copied!' : 'Скопійовано!');
 
-        setTimeout(function () {
-          textSpan.textContent = originalText;
-          if (icon) { icon.setAttribute('name', 'copy'); }
-        }, 2000);
-      } catch (err) {
-        console.error('Помилка копіювання:', err);
-      }
-    });
+    try {
+      await navigator.clipboard.writeText(email);
+      textSpan.textContent = copiedText;
+      if (icon) { icon.setAttribute('name', 'check'); }
+
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        textSpan.textContent = originalText;
+        if (icon) { icon.setAttribute('name', 'copy'); }
+      }, 2000);
+    } catch (err) {
+      console.error(isEn ? 'Copy failed:' : 'Помилка копіювання:', err);
+    }
   });
+});
 })();
